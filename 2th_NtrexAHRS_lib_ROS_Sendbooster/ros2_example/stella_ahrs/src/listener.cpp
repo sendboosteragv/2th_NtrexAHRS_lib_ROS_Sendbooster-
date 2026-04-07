@@ -1,0 +1,9 @@
+#include "mw_ahrs.hpp"
+
+int main(int argc, char **argv)
+{
+    rclcpp::init(argc, argv);
+    rclcpp::spin(std::make_shared<ntrex::MwAhrsRosDriver>("/dev/imu", 115200));
+    rclcpp::shutdown();
+    return 0;
+}
